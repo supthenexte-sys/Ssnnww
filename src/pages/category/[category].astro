@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  // In a CMS setup, you would fetch all unique categories
+  return [
+    { params: { category: 'gold' } },
+    { params: { category: 'silver' } },
+    { params: { category: 'jewellery' } },
+    { params: { category: 'brands' } },
+  ];
+}
+
+const { category } = Astro.params;
+
+// Mock data for the category
+const articles = [
+  {
+    title: `Latest ${category} updates in Hyderabad`,
+    slug: `latest-${category}-updates`,
+    description: `Read the most recent news about ${category} in the local market.`,
+    image: `https://picsum.photos/seed/${category}/800/450`,
+    pubDate: new Date().toISOString()
+  }
+];
+
+const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
+---
+
+<BaseLayout 
+  title={`${categoryTitle} News & Updates`} 
+  description={`Latest news, prices, and updates about ${categoryTitle} in Hyderabad.`}
+>
+  <h1 class="text-3xl font-bold text-gray-900 mb-8 capitalize border-b pb-4">{category} News</h1>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    {articles.map((article) => (
+      <a href={`/article/${article.slug}`} class="group block bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+        <img src={article.image} alt={article.title} class="w-full h-48 object-cover" loading="lazy" />
+        <div class="p-5">
+          <h2 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-700">{article.title}</h2>
+          <p class="text-sm text-gray-600 line-clamp-2">{article.description}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout

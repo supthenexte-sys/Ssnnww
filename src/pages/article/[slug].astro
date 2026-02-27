@@ -1,0 +1,57 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export function getStaticPaths() {
+  // In a CMS setup, you would fetch all article slugs here:
+  // const articles = await sanityClient.fetch(`*[_type == "article"]{slug}`);
+  // return articles.map(a => ({ params: { slug: a.slug.current }, props: { article: a } }));
+  
+  return [
+    { params: { slug: 'gold-price-surges-hyderabad-wedding-season' } },
+    { params: { slug: 'silver-prices-today-hyderabad-telugu' } },
+    { params: { slug: 'top-heritage-jewellery-brands-karwan' } },
+    { params: { slug: 'latest-gold-updates' } },
+    { params: { slug: 'latest-silver-updates' } },
+    { params: { slug: 'latest-jewellery-updates' } },
+    { params: { slug: 'latest-brands-updates' } },
+  ];
+}
+
+const { slug } = Astro.params;
+console.log(`Rendering article: ${slug}`); // Mock usage for now
+
+// Mocking the article data that would normally be passed via props from getStaticPaths
+const frontmatter = {
+  title: "Gold Price Surges in Hyderabad Ahead of Wedding Season",
+  description: "24K gold crosses ₹65,000 per 10 grams in Hyderabad local markets today, driven by high demand.",
+  image: "https://picsum.photos/seed/gold1/1200/675",
+  imageAlt: "Gold jewellery display in Hyderabad store",
+  category: "Gold",
+  city: "Hyderabad",
+  pubDate: "2023-10-25T08:00:00Z",
+  publisher: "HARISH M",
+  lang: "en"
+};
+---
+
+<ArticleLayout frontmatter={frontmatter}>
+  <p><strong>Hyderabad:</strong> As the wedding season approaches, the demand for yellow metal has seen a significant uptick in the local markets of Hyderabad, pushing the prices of 24-carat gold beyond the ₹65,000 mark per 10 grams.</p>
+  
+  <h2>Local Market Trends</h2>
+  <p>Jewellers in popular hubs like Karwan, Somajiguda, and Abids report a steady stream of customers despite the price hike. "Families are buying now, fearing further increases closer to their event dates," says a local store owner in Indranagar.</p>
+  
+  <h3>Global Factors Influencing Local Prices</h3>
+  <p>While local demand plays a role, the primary drivers remain global economic indicators and currency fluctuations. The weakening of the Rupee against the Dollar often makes imported gold more expensive.</p>
+  
+  <blockquote>
+    "Gold remains a safe haven and a cultural necessity in our region. We expect sales to remain robust through the season." - Industry Expert
+  </blockquote>
+  
+  <p>Buyers are advised to check for hallmarking and compare making charges across different brands before making significant purchases.</p>
+  
+  <!-- CMS Integration Note: 
+       In a real implementation with Sanity or another headless CMS, 
+       this content would be rendered using a Portable Text component 
+       or a Markdown renderer, mapping the rich text data to HTML tags.
+  -->
+</ArticleLayout

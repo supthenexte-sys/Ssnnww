@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// In a real scenario with a Headless CMS (like Sanity), you would fetch data here at build time:
+// const articles = await sanityClient.fetch(`*[_type == "article"] | order(pubDate desc)[0...10]`);
+
+// For this static template, we'll mock some data that represents what the CMS would return.
+const featuredArticles = [
+  {
+    title: "హైదరాబాద్‌లో స్థిరంగా ఉన్న బంగారం ధరలు",
+    slug: "gold-price-surges-hyderabad-wedding-season",
+    category: "బంగారం ధరలు",
+    description: "నేడు హైదరాబాద్ మార్కెట్లో బంగారం ధరల్లో ఎటువంటి మార్పు లేదు. అంతర్జాతీయ మార్కెట్ ప్రభావంతో ధరలు స్థిరంగా కొనసాగుతున్నాయి.",
+    image: "https://picsum.photos/seed/gold1/1200/675",
+    pubDate: "2026-02-27T08:00:00Z",
+    lang: "te"
+  },
+  {
+    title: "హైదరాబాద్‌లో ఈరోజు వెండి ధరలు (Silver Prices Today in Hyderabad)",
+    slug: "silver-prices-today-hyderabad-telugu",
+    category: "వెండి ధరలు",
+    description: "హైదరాబాద్ మార్కెట్లో వెండి ధరల్లో స్వల్ప పెరుగుదల. కిలో వెండి ధర ఎంతంటే?",
+    image: "https://picsum.photos/seed/silver1/1200/675",
+    pubDate: "2026-02-27T09:30:00Z",
+    lang: "te"
+  },
+  {
+    title: "Top 5 Heritage Jewellery Brands in Karwan",
+    slug: "top-heritage-jewellery-brands-karwan",
+    category: "Brands",
+    description: "Discover the oldest and most trusted jewellery makers in the heart of Hyderabad.",
+    image: "https://picsum.photos/seed/jewel1/1200/675",
+    pubDate: "2026-02-26T14:15:00Z"
+  }
+];
+---
+
+<BaseLayout 
+  title="Latest Gold & Silver News in Hyderabad" 
+  description="Sonawale brings you the latest daily updates on gold prices, silver rates, and jewellery industry news in Hyderabad. Read in English and Telugu."
+>
+  <div class="mb-8 px-4 md:px-0">
+    <h2 class="text-xl font-black text-gray-900 mb-6 border-b-2 border-gray-200 pb-2 uppercase tracking-wider">
+      <span class="border-b-2 border-[#cc0000] pb-2">LATEST UPDATES</span>
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-1 gap-8">
+      {featuredArticles.map((article, index) => (
+        <a href={`/article/${article.slug}`} class="group block bg-white border-b border-gray-200 pb-6 last:border-0 hover:bg-gray-50 transition-colors">
+          <div class="md:flex">
+            <div class="md:w-1/2 lg:w-3/5">
+              <img 
+                src={article.image} 
+                alt={article.title} 
+                class="w-full h-64 md:h-full object-cover"
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            </div>
+            <div class="py-4 md:p-6 md:w-1/2 lg:w-2/5 flex flex-col justify-center">
+              <span class="inline-block bg-[#cc0000] text-white text-xs font-bold px-2 py-1 mb-3 self-start">{article.category}</span>
+              <h2 class="text-2xl md:text-3xl font-black text-gray-900 mb-3 group-hover:text-[#cc0000] transition-colors leading-tight" lang={article.lang || 'en'}>
+                {article.title}
+              </h2>
+              <p class="text-gray-600 mb-4 line-clamp-3 text-lg" lang={article.lang || 'en'}>{article.description}</p>
+              <div class="text-sm text-gray-500 mt-auto font-medium">
+                <span class="text-[#cc0000] font-bold">Harish</span> • {new Date(article.pubDate).toLocaleDateString('en-GB')}
+              </div>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

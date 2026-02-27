@@ -1,0 +1,55 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+// frontmatter will be populated by Markdown/MDX or CMS data
+---
+
+<BaseLayout 
+  title={frontmatter.title} 
+  description={frontmatter.description} 
+  image={frontmatter.image}
+  article={true}
+  publishedTime={frontmatter.pubDate}
+  lang={frontmatter.lang || 'en'}
+>
+  <article class="bg-white" itemscope itemtype="https://schema.org/NewsArticle">
+    {frontmatter.image && (
+      <img 
+        src={frontmatter.image} 
+        alt={frontmatter.imageAlt || frontmatter.title} 
+        class="w-full h-auto aspect-video object-cover mb-4"
+        itemprop="image"
+        width="1200"
+        height="675"
+      />
+    )}
+    <div class="p-4 md:p-8">
+      <!-- Category Tag -->
+      <div class="mb-4">
+        <span class="bg-[#cc0000] text-white text-xs font-bold px-2 py-1" itemprop="articleSection">{frontmatter.category}</span>
+      </div>
+      
+      <!-- Title -->
+      <h1 class="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight" itemprop="headline">
+        {frontmatter.title}
+      </h1>
+      
+      <!-- Meta -->
+      <div class="flex items-center text-sm text-gray-500 mb-6 pb-4 border-b border-gray-100">
+        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <span itemprop="name" class="text-[#cc0000] font-bold">{frontmatter.publisher || 'Harish'}</span>
+        </span>
+        <span class="mx-2">•</span>
+        <time itemprop="datePublished" datetime={frontmatter.pubDate}>
+          {new Date(frontmatter.pubDate).toLocaleDateString('en-GB')}
+        </time>
+      </div>
+      
+      <!-- Content -->
+      <div class="prose prose-lg max-w-none prose-a:text-[#cc0000] hover:prose-a:text-red-800 prose-headings:text-gray-900" itemprop="articleBody">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout
